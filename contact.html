@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact David Arrowhead</title>
+<meta name="description" content="Write to David Arrowhead: rights and translation, review copies, events, or a word about the books.">
+<link rel="canonical" href="https://davidarrowhead.com/contact">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://davidarrowhead.com/contact">
+<meta property="og:title" content="Contact David Arrowhead">
+<meta property="og:image" content="https://davidarrowhead.com/og.jpg">
+<meta name="theme-color" content="#efe9e1">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="wordmark" href="/">David Arrowhead</a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="/#tenth">Caesar’s Tenth</a></li>
+        <li><a href="/#shield-bearers">The Shield Bearers</a></li>
+        <li><a href="/contact" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="contact">
+    <div class="container contact__grid">
+      <div class="contact__head">
+        <h1>Write to me.</h1>
+        <p class="lead">Rights and translation, review copies, events, or a word about the books. I read every message.</p>
+      </div>
+      <form class="letter stock" data-endpoint="" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+        <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="letter__foot">
+          <button class="btn" type="submit">Send the message</button>
+          <p class="letter__help" id="letter-help" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="close">
+  <div class="container close__inner">
+    <p class="close__sign">David Arrowhead</p>
+    <p class="close__legal">Surrey, England. &copy; 2026 David Arrowhead. <a class="link" href="/">Home</a></p>
+  </div>
+</footer>
+
+<script src="/contact.js" defer></script>
+</body>
+</html>

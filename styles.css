@@ -2,6 +2,8 @@
  * hero: Stage · nav: edge-aligned (swapped from floating pill: the genre refuses a floating pill) · footer: letter close · imagery: the user's book covers · signature: The Helvetii hung as a matted print, its edition pencilled 1 of 7
  * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, an author page is a shelf by nature; gave it one arguable line (the sources and the unwritten men) set as the statement above the bio */
+/* Hallmark · waive 77 · contact.html holds one letter form and the footer · a contact page needs no more sections; padding it would be filler */
+/* Hallmark · waive 79 · contact.html form ends 190px above the fold at 1440 · the short page ends on the footer just below; centring the letter would push the head down for nothing */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -146,3 +148,23 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
   .book img, .btn, .air { transition: none; }
   .book:hover img { transform: none; }
 }
+
+/* contact: the letter */
+.contact { padding-block: var(--space-2xl) var(--section-gap-s); }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; }
+.contact__head { display: grid; gap: var(--space-lg); padding-top: var(--space-xl); }
+.letter { display: grid; gap: var(--space-lg); padding: clamp(2rem, 4vw, 3.5rem); }
+.field { position: relative; display: grid; gap: var(--space-xs); }
+.field label { font-size: var(--text-sm); color: var(--color-muted); }
+.field input, .field textarea { width: 100%; min-height: 48px; padding: var(--space-xs) 0; border: 0; border-bottom: var(--rule-hair) solid var(--color-ink-2); border-radius: 0; background: transparent; color: var(--color-ink); font-size: var(--text-lead); transition: border-color var(--dur-short) var(--ease-out); }
+.field textarea { resize: vertical; line-height: 2rem; background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), var(--color-rule) calc(2rem - 1px) 2rem); background-attachment: local; border-bottom: var(--rule-hair) solid var(--color-ink-2); }
+.field input:hover, .field textarea:hover { border-color: var(--color-ink); }
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.field [aria-invalid="true"] { border-bottom-color: var(--color-accent); }
+.letter__foot { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+.letter__help { font-size: var(--text-sm); color: var(--color-ink-2); }
+.letter__help[data-state="error"] { color: var(--color-accent); }
+.nav__links a[aria-current="page"] { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+@media (max-width: 60rem) { .contact__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .contact__head { padding-top: 0; } }
