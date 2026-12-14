@@ -1,10 +1,8 @@
-// Contact form: posts to Formspree. Set FORM_ID to the XXXX in https://formspree.io/f/XXXX.
-const FORM_ID = '';
+// Contact form: posts to /api/contact, which sends it on by SMTP.
 
 document.querySelectorAll('form.letter').forEach((form) => {
   const help = form.querySelector('#letter-help');
   const button = form.querySelector('button[type="submit"]');
-  if (FORM_ID) form.dataset.endpoint = `https://formspree.io/f/${FORM_ID}`;
   const fail = (input, text) => {
     input.setAttribute('aria-invalid', 'true');
     input.setAttribute('aria-describedby', help.id);
@@ -30,8 +28,7 @@ document.querySelectorAll('form.letter').forEach((form) => {
     help.textContent = 'Sending.';
     try {
       const data = new FormData(form);
-      data.append('_subject', `davidarrowhead.com contact: ${name.value.trim()}`);
-      const res = await fetch(form.dataset.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      const res = await fetch(form.dataset.endpoint, { method: 'POST', body: JSON.stringify(Object.fromEntries(data)), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
       help.dataset.state = 'done';

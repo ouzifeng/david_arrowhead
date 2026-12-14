@@ -1,6 +1,6 @@
-.hallmark/
-node_modules/
-.vercel/
 
-.vercel
 .env*
+.hallmark/
+.vercel
+.vercel/
+node_modules/
