@@ -4,7 +4,18 @@ import nodemailer from 'nodemailer';
 
 const clean = (v, max) => String(v ?? '').replace(/\r/g, '').trim().slice(0, max);
 
+const ORIGINS = ['https://caesarstenth.com', 'https://www.caesarstenth.com'];
+const SITES = { 'caesarstenth.com': 'caesarstenth.com', 'davidarrowhead.com': 'davidarrowhead.com' };
+
 export default async function handler(req, res) {
+  const origin = req.headers.origin;
+  if (ORIGINS.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, error: 'POST only' });
@@ -15,6 +26,7 @@ export default async function handler(req, res) {
   const name = clean(body.name, 120).replace(/\n/g, ' ');
   const email = clean(body.email, 200);
   const message = clean(body.message, 8000);
+  const site = SITES[clean(body.site, 40)] || 'davidarrowhead.com';
   if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || message.length < 4) {
     return res.status(400).json({ ok: false, error: 'Missing or invalid fields' });
   }
@@ -32,7 +44,7 @@ export default async function handler(req, res) {
       from: MAIL_FROM,
       to: MAIL_TO,
       replyTo: { name, address: email },
-      subject: `davidarrowhead.com contact: ${name}`,
+      subject: `${site} contact: ${name}`,
       text: `From: ${name} <${email}>\n\n${message}\n`,
     });
     return res.status(200).json({ ok: true });
