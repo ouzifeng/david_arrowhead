@@ -210,7 +210,15 @@
       <div class="band__text">
         <h2 id="zama-head">Zama, free</h2>
         <p class="lead">Hannibal against Scipio, 202 BC. A short novel, sent free when you join the reading list.</p>
-        <a class="btn" href="https://caesarstenth.com/zama">Get the free novella</a>
+        <form class="band__signup" action="https://app.kit.com/forms/10292712/subscriptions" method="post" aria-describedby="zama-note">
+          <label for="zama-email">Email address</label>
+          <div class="band__fields">
+            <input id="zama-email" type="email" name="email_address" autocomplete="email" placeholder="you@example.com" required>
+            <button class="btn" type="submit">Send me Zama</button>
+          </div>
+          <p id="zama-note">Get Zama free, plus an email when a new book is out. Unsubscribe any time.</p>
+        </form>
+        <p id="zama-status" role="status"></p>
       </div>
     </div>
   </section>
@@ -238,5 +246,6 @@
 </footer>
 
 <script src="/air.js" defer></script>
+<script src="/zama-signup.js" defer></script>
 </body>
 </html>
