@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-18T12:22:04.621Z",
+        "reason": "False positive verified in Chrome: the homepage stylesheet renders body at 16px and headings at 84px, 51.6px, and 24.68px on desktop; the HTML-only scan reported all four as 16px."
+      }
+    ]
+  }
+}
