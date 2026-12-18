@@ -105,12 +105,12 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .band__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: center; }
 .band__cover { grid-column: 2 / 5; width: 100%; height: auto; box-shadow: var(--shadow-card); }
 .band__text { grid-column: 6 / 12; display: grid; gap: var(--space-lg); justify-items: start; }
-.band__signup { display: grid; gap: var(--space-xs); width: 100%; }
-.band__signup label, #zama-note { font-size: var(--text-sm); color: var(--color-ink-2); }
-.band__fields { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--space-sm); }
-.band__fields input { flex: 1 1 12rem; min-width: 0; min-height: 48px; padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-ink-2); background: var(--color-paper); color: var(--color-ink); font: inherit; }
-.band__fields input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-#zama-status:empty { position: absolute; }
+.zama-signup { display: grid; gap: var(--space-xs); width: 100%; }
+.zama-signup label, .zama-signup__note { font-size: var(--text-sm); color: var(--color-ink-2); }
+.zama-signup__fields { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--space-sm); }
+.zama-signup__fields input { flex: 1 1 12rem; min-width: 0; min-height: 48px; padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-ink-2); background: var(--color-paper); color: var(--color-ink); font: inherit; }
+.zama-signup__fields input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.zama-signup__status:empty { position: absolute; }
 
 /* elsewhere: rows */
 .elsewhere { padding-block: var(--section-gap) var(--section-gap-s); background: var(--color-paper); }

@@ -83,6 +83,15 @@
       <div class="hero__text">
         <h1>The ancient world, at war.</h1>
         <p class="lead">I write Roman and Greek military fiction, told from inside the line.</p>
+        <form class="zama-signup" action="https://app.kit.com/forms/10292712/subscriptions" method="post" aria-describedby="hero-zama-note">
+          <label for="hero-zama-email">Get Zama, a free novella</label>
+          <div class="zama-signup__fields">
+            <input id="hero-zama-email" type="email" name="email_address" autocomplete="email" placeholder="Email address" aria-label="Email address for your free copy of Zama" required>
+            <button class="btn" type="submit">Send me Zama</button>
+          </div>
+          <p id="hero-zama-note" class="zama-signup__note">Plus an email when a new book is out. Unsubscribe any time.</p>
+          <p class="zama-signup__status" role="status"></p>
+        </form>
         <div class="hero__actions">
           <a class="btn" href="https://www.amazon.co.uk/dp/B0H25T1FSC" rel="noopener">Start with Book One</a>
           <a class="link" href="https://caesarstenth.com/">Visit caesarstenth.com</a>
@@ -210,15 +219,15 @@
       <div class="band__text">
         <h2 id="zama-head">Zama, free</h2>
         <p class="lead">Hannibal against Scipio, 202 BC. A short novel, sent free when you join the reading list.</p>
-        <form class="band__signup" action="https://app.kit.com/forms/10292712/subscriptions" method="post" aria-describedby="zama-note">
+        <form class="zama-signup" action="https://app.kit.com/forms/10292712/subscriptions" method="post" aria-describedby="zama-note">
           <label for="zama-email">Email address</label>
-          <div class="band__fields">
+          <div class="zama-signup__fields">
             <input id="zama-email" type="email" name="email_address" autocomplete="email" placeholder="you@example.com" required>
             <button class="btn" type="submit">Send me Zama</button>
           </div>
-          <p id="zama-note">Get Zama free, plus an email when a new book is out. Unsubscribe any time.</p>
+          <p id="zama-note" class="zama-signup__note">Get Zama free, plus an email when a new book is out. Unsubscribe any time.</p>
+          <p class="zama-signup__status" role="status"></p>
         </form>
-        <p id="zama-status" role="status"></p>
       </div>
     </div>
   </section>

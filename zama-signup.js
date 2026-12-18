@@ -1,9 +1,12 @@
-const signupForm = document.querySelector('.band__signup');
-const signupStatus = document.querySelector('#zama-status');
-const signupButton = signupForm.querySelector('button');
+for (const form of document.querySelectorAll('.zama-signup')) {
+  form.addEventListener('submit', submitSignup);
+}
 
-signupForm.addEventListener('submit', async (event) => {
+async function submitSignup(event) {
   event.preventDefault();
+  const signupForm = event.currentTarget;
+  const signupStatus = signupForm.querySelector('[role="status"]');
+  const signupButton = signupForm.querySelector('button');
   if (signupButton.disabled) return;
 
   signupButton.disabled = true;
@@ -30,4 +33,4 @@ signupForm.addEventListener('submit', async (event) => {
     signupButton.disabled = false;
     signupButton.textContent = 'Send me Zama';
   }
-});
+}
